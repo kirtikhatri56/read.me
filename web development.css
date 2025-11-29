@@ -1,0 +1,41 @@
+// Simple JavaScript Quiz Game (Console Version)
+
+// Array of quiz questions and answers
+const quiz = [
+    { question: "What is the capital of France?", answer: "paris" },
+    { question: "Which planet is known as the Red Planet?", answer: "mars" },
+    { question: "What is the largest mammal on Earth?", answer: "blue whale" },
+    { question: "In which language is this quiz written?", answer: "javascript" }
+];
+
+// Function to run the quiz
+function startQuiz() {
+    let score = 0;
+
+    alert("Welcome to the JavaScript Quiz! Answer the questions in the prompts.");
+
+    for (let i = 0; i < quiz.length; i++) {
+        let userInput = prompt(quiz[i].question);
+
+        // If user cancels the prompt
+        if (userInput === null) {
+            alert("Quiz cancelled.");
+            return;
+        }
+
+        // Normalize input
+        userInput = userInput.toLowerCase().trim();
+
+        if (userInput === quiz[i].answer) {
+            alert("Correct!");
+            score++;
+        } else {
+            alert("Wrong! The correct answer was: " + quiz[i].answer);
+        }
+    }
+
+    alert("Quiz Over!\nYour final score is: " + score + " out of " + quiz.length);
+}
+
+// Start the game
+startQuiz();
